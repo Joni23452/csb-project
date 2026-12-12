@@ -1,11 +1,22 @@
+import logging
 from django.contrib.auth.forms import UserCreationForm
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views import generic
+from django.contrib.auth.signals import user_login_failed
+from django.dispatch import receiver
 
 from .models import Choice, Question
 
+logger = logging.getLogger(__name__)
+
+@receiver(user_login_failed)
+def user_login_failed_callback(sender, credentials, **kwargs):
+    logger.warning('Login failed for user "{username}" from {ip_address}'.format(
+        username=credentials.get('username'),
+        ip_address=kwargs.get('request').META.get('REMOTE_ADDR')
+    ))
 
 def signup(request):
     if request.method == 'POST':
