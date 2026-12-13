@@ -1,4 +1,5 @@
 Installation instructions: 
+
 0. You should have Python and Django installed. 
 1. Clone the repository 
 2. In your console, go to the directory csb-project/mysite 
@@ -12,6 +13,7 @@ There is an admin user with the username “admin” and password “password”
 Instructions to apply the fixes:
  
 FLAW 1 (Broken Access Control): 
+
 Exact source link pinpointing flaw 1: https://github.com/Joni23452/csb-project/blob/main/mysite/polls/views.py#L41 
 
 To apply the fix: 
@@ -19,6 +21,7 @@ To apply the fix:
 
 
 FLAW 2 (Cryptographic Failures): 
+
 Exact source link pinpointing flaw 2: https://github.com/Joni23452/csb-project/blob/main/mysite/mysite/settings.py#L159 
 
 To apply the fix: 
@@ -27,8 +30,11 @@ To apply the fix:
 
  
 FLAW 3 (Injection): 
+
 Exact source link pinpointing flaw 3: 
+
 https://github.com/Joni23452/csb-project/blob/main/mysite/polls/views.py#L59 
+
 https://github.com/Joni23452/csb-project/blob/main/mysite/polls/views.py#L68 
 
 To apply the fix: 
@@ -38,6 +44,7 @@ To apply the fix:
 
 
 FLAW 4 (Identification and Authentication Failures): 
+
 Exact source link pinpointing flaw 4: https://github.com/Joni23452/csb-project/blob/main/mysite/mysite/settings.py#L92 
 
 To apply the fix: 
@@ -46,6 +53,7 @@ To apply the fix:
 
 
 FLAW 5 (Security Logging and Monitoring Failures): 
+
 Exact source link pinpointing flaw 5: https://github.com/Joni23452/csb-project/blob/main/mysite/polls/views.py#L18 
 
 To apply the fix: 
