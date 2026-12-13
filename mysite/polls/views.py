@@ -1,7 +1,7 @@
 import logging
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
-from django.db import transaction
+from django.db import connection, transaction
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -48,14 +48,30 @@ def create_question(request):
         answer_3 = request.POST.get('answer_3')
         answer_4 = request.POST.get('answer_4')
         with transaction.atomic():
-            question = Question.objects.create(
-                question_text=question_text,
-                pub_date=timezone.now(),
-                created_by=user,
+            # VULNERABLE SQL:
+            sql = (
+                f'INSERT INTO "polls_question" ("question_text", "pub_date", "created_by_id") VALUES ("{question_text}", "{timezone.now()}", "{user.pk}")'
             )
+            """
+            # FLAW 3 fix part 1: Replace the above sql statement with the following safe statement:
+            # SAFE SQL:
+            sql = (
+                f'INSERT INTO "polls_question" ("question_text", "pub_date", "created_by_id") VALUES (%s, %s, %s)'
+            )
+            """
+            with connection.cursor() as cursor:
+                cursor.execute(sql)
+                """FLAW 3 fix part 2: Replace the above line with:
+                cursor.execute(sql, [question_text, timezone.now(), user.pk])
+                """
+                question_id = connection.ops.last_insert_id(
+                    cursor,
+                    Question._meta.db_table,
+                    Question._meta.pk.column,
+                )
             for answer in [answer_1, answer_2, answer_3, answer_4]:
                 if answer:
-                    Choice.objects.create(question=question, choice_text=answer)
+                    Choice.objects.create(question_id=question_id, choice_text=answer)
     return HttpResponseRedirect(reverse('polls:index'))
 
 
