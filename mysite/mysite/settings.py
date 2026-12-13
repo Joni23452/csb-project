@@ -155,3 +155,20 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
     "django.contrib.auth.hashers.ScryptPasswordHasher",
 ]
+
+""" FLAW 2 fix:
+Move "polls.hashers.MyCustomPasswordHasher" to the bottom of the PASSWORD_HASHERS list as such:
+
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.BCryptSHA256PasswordHasher",
+    "django.contrib.auth.hashers.ScryptPasswordHasher",
+    "polls.hashers.MyCustomPasswordHasher",
+]
+
+New users will have their passwords hashed using the default secure hashers.
+Existing users will have their passwords migrated to use the secure hashers the next time they log in.
+"""
+

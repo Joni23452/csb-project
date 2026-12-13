@@ -1,11 +1,15 @@
 import logging
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.db import transaction
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.views import generic
 from django.contrib.auth.signals import user_login_failed
 from django.dispatch import receiver
+from django.contrib.auth.models import User
 
 from .models import Choice, Question
 
@@ -28,6 +32,32 @@ def signup(request):
     else:
         form = UserCreationForm()
     return render(request, 'registration/signup.html', {'form': form})
+
+
+@login_required
+def create_question(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        user = User.objects.get(username=username)
+        """ FLAW 1 fix: Use the logged in user instead of getting the username from a form:
+        user = request.user
+        """
+        question_text = request.POST.get('question_text')
+        answer_1 = request.POST.get('answer_1')
+        answer_2 = request.POST.get('answer_2')
+        answer_3 = request.POST.get('answer_3')
+        answer_4 = request.POST.get('answer_4')
+        with transaction.atomic():
+            question = Question.objects.create(
+                question_text=question_text,
+                pub_date=timezone.now(),
+                created_by=user,
+            )
+            for answer in [answer_1, answer_2, answer_3, answer_4]:
+                if answer:
+                    Choice.objects.create(question=question, choice_text=answer)
+    return HttpResponseRedirect(reverse('polls:index'))
+
 
 
 class IndexView(generic.ListView):

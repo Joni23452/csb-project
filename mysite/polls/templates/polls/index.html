@@ -11,9 +11,41 @@
 {% if latest_question_list %}
     <ul>
     {% for question in latest_question_list %}
-        <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+        <li>
+            <a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a> -- Asked by {{ question.created_by.username }}
+        </li>
     {% endfor %}
     </ul>
 {% else %}
     <p>No polls are available.</p>
+{% endif %}
+
+{% if user.is_authenticated %}
+    <h2>Create a poll</h2>
+    <p>Enter a question and 2-4 answers.</p>
+    <form action="{% url 'polls:new_poll' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="username" value="{{ user.username }}">
+        <p>
+            <label for="question_text">Question (required):</label>
+            <input type="text" name="question_text" id="question_text" required>
+        </p>
+        <p>
+            <label for="answer_1">Answer 1 (required):</label>
+            <input type="text" name="answer_1" id="answer_1" required>
+        </p>
+        <p>
+            <label for="answer_2">Answer 2 (required):</label>
+            <input type="text" name="answer_2" id="answer_2" required>
+        </p>
+        <p>
+            <label for="answer_3">Answer 3 (optional):</label>
+            <input type="text" name="answer_3" id="answer_3">
+        </p>
+        <p>
+            <label for="answer_4">Answer 4 (optional):</label>
+            <input type="text" name="answer_4" id="answer_4">
+        </p>
+        <button type="submit">Create poll</button>
+    </form>
 {% endif %}
