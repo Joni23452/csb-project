@@ -16,6 +16,7 @@ class Question(models.Model):
         null=True,
         blank=True,
     )
+    is_pinned = models.BooleanField(default=False)
 
     def was_published_recently(self):
         return self.pub_date >= timezone.now() - datetime.timedelta(days=1)

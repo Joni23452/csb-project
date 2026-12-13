@@ -8,7 +8,18 @@
     <p><a href="{% url 'login' %}">Log in</a> or <a href="{% url 'signup' %}">create an account</a>.</p>
 {% endif %}
 
+{% if latest_pinned_question %}
+    <h3>Pinned poll:</h3>
+    <p>
+        <a href="{% url 'polls:detail' latest_pinned_question.id %}">
+            {{ latest_pinned_question.question_text }}
+        </a>
+        -- Asked by {{ latest_pinned_question.created_by.username }}
+    </p>
+{% endif %}
+
 {% if latest_question_list %}
+    <h3>Latest polls:</h3>
     <ul>
     {% for question in latest_question_list %}
         <li>
@@ -46,6 +57,14 @@
             <label for="answer_4">Answer 4 (optional):</label>
             <input type="text" name="answer_4" id="answer_4">
         </p>
+        {% if user.is_staff %}
+            <p>
+                <label for="is_pinned">
+                    <input type="checkbox" name="is_pinned" id="is_pinned">
+                    Pin this question
+                </label>
+            </p>
+        {% endif %}
         <button type="submit">Create poll</button>
     </form>
 {% endif %}
