@@ -65,7 +65,7 @@ def create_question(request):
             """
             with connection.cursor() as cursor:
                 cursor.execute(sql)
-                """FLAW 3 fix part 2: Replace the above line with:
+                """# FLAW 3 fix part 2: Replace the above line with:
                 cursor.execute(sql, [question_text, pub_date, user.pk, is_pinned])
                 """
                 question_id = connection.ops.last_insert_id(

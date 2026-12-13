@@ -89,7 +89,7 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = []
 
-""" FLAW 4 fix: Replace empty AUTH_PASSWORD_VALIDATORS above with:
+"""# FLAW 4 fix: Replace empty AUTH_PASSWORD_VALIDATORS above with:
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -156,8 +156,8 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.ScryptPasswordHasher",
 ]
 
-""" FLAW 2 fix:
-Move "polls.hashers.MyCustomPasswordHasher" to the bottom of the PASSWORD_HASHERS list as such:
+"""# FLAW 2 fix:
+# Move "polls.hashers.MyCustomPasswordHasher" to the bottom of the PASSWORD_HASHERS list above as such:
 
 PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
@@ -168,7 +168,7 @@ PASSWORD_HASHERS = [
     "polls.hashers.MyCustomPasswordHasher",
 ]
 
-New users will have their passwords hashed using the default secure hashers.
-Existing users will have their passwords migrated to use the secure hashers the next time they log in.
+# New users will have their passwords hashed using the default secure hashers.
+# Existing users will have their passwords migrated to use the secure hashers the next time they log in.
 """
 
