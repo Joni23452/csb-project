@@ -43,11 +43,7 @@ def create_question(request):
         if is_pinned and not request.user.is_staff:
             return HttpResponseForbidden()
         """
-        username = request.POST.get('username')
-        user = User.objects.get(username=username)
-        """ FLAW 1 fix: Check if the logged in user should have access to create a question as this user:
         user = request.user
-        """
         question_text = request.POST.get('question_text')
         answer_1 = request.POST.get('answer_1')
         answer_2 = request.POST.get('answer_2')

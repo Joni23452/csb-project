@@ -36,7 +36,6 @@
     <p>Enter a question and 2-4 answers.</p>
     <form action="{% url 'polls:new_poll' %}" method="post">
         {% csrf_token %}
-        <input type="hidden" name="username" value="{{ user.username }}">
         <p>
             <label for="question_text">Question (required):</label>
             <input type="text" name="question_text" id="question_text" required>
